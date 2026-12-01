@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "tool": "vulture",
+      "mode": "all",
+      "file": "src/klogr/cache.py",
+      "kind": "unused",
+      "name": "<module>: unused import 'Awaitable'",
+      "reason": "Used in quoted type casts in the asynchronous cache wrappers."
+    },
+    {
+      "tool": "vulture",
+      "mode": "all",
+      "file": "src/klogr/cache.py",
+      "kind": "unused",
+      "name": "DisableableLRUCache.__exit__: unused variable 'exc_tb'",
+      "reason": "Required by the context manager exit protocol even when the cache does not inspect the exception."
+    },
+    {
+      "tool": "vulture",
+      "mode": "all",
+      "file": "src/klogr/cache.py",
+      "kind": "unused",
+      "name": "DisableableLRUCache.__exit__: unused variable 'exc_type'",
+      "reason": "Required by the context manager exit protocol even when the cache does not inspect the exception."
+    },
+    {
+      "tool": "vulture",
+      "mode": "all",
+      "file": "src/klogr/cache.py",
+      "kind": "unused",
+      "name": "DisableableLRUCache.__exit__: unused variable 'exc_val'",
+      "reason": "Required by the context manager exit protocol even when the cache does not inspect the exception."
+    }
+  ]
+}
