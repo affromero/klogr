@@ -27,12 +27,12 @@ repos:
           - id: yamlfmt
             exclude: ^(\.pre-commit-config\.yaml|\.github/workflows/publish\.yml)$
     - repo: https://github.com/lovesegfault/beautysh
-      rev: v6.2.1
+      rev: v6.4.3
       hooks:
           - id: beautysh
             exclude: ^scripts/hooks/
     - repo: https://github.com/astral-sh/ruff-pre-commit
-      rev: v0.15.21
+      rev: v0.17.6
       hooks:
           - id: ruff-check
             args: [--fix]
