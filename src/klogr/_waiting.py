@@ -13,7 +13,7 @@ from rich.text import Text
 from klogr.time import get_elapsed_time
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Generator
 
     from rich.console import Console, ConsoleOptions, RenderResult
 
@@ -98,7 +98,7 @@ class TimedStatus:
     @contextmanager
     def outcomes(
         self, *, entry: bool, completion: bool
-    ) -> Iterator[TimedStatus]:
+    ) -> Generator[TimedStatus, None, None]:
         """Report the scope's outcome and preserve exceptions from its body."""
         if entry:
             self.report("started")

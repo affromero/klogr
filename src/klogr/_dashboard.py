@@ -20,7 +20,7 @@ from klogr._progress import DashboardDisplay
 from klogr.time import get_elapsed_time
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Generator
 
     from rich.console import RenderableType
 
@@ -150,7 +150,7 @@ def dashboard_scope(
     title: str,
     *,
     render: Callable[[tuple[DashboardRow, ...]], RenderableType] | None,
-) -> Iterator[Dashboard]:
+) -> Generator[Dashboard, None, None]:
     """Share a dashboard display or write row changes to text destinations."""
     terminal = logger.console
     display = logger._dashboard_for(terminal)

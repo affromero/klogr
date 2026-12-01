@@ -35,7 +35,7 @@ from klogr.events import ProgressEvent, report_progress
 from klogr.time import get_elapsed_time
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Callable, Generator, Iterable
     from typing import TextIO, TypeVar
 
     from rich.console import RenderableType
@@ -681,7 +681,7 @@ class LoggingRich:
         entry: bool = False,
         completion: bool = True,
         interval: float | None = None,
-    ) -> Iterator[TimedStatus]:
+    ) -> Generator[TimedStatus, None, None]:
         """Show a live timer and optionally report text updates on the active route."""
         visible = (
             self.verbosity.get("info", True) if enabled is None else enabled
@@ -756,7 +756,7 @@ class LoggingRich:
     @contextlib.contextmanager
     def route(
         self, *streams: TextIO, terminal: bool = True
-    ) -> Iterator[LoggingRich]:
+    ) -> Generator[LoggingRich, None, None]:
         """Route messages to open text streams and optionally the console.
 
         Each nested scope replaces the previous route for the current
@@ -785,7 +785,7 @@ class LoggingRich:
         mode: FileMode,
         terminal: bool = True,
         encoding: str = "utf-8",
-    ) -> Iterator[LoggingRich]:
+    ) -> Generator[LoggingRich, None, None]:
         """Route messages to a file opened with the requested creation mode."""
         with (
             Path(path).open(FileMode(mode).value, encoding=encoding) as file,
@@ -800,7 +800,7 @@ class LoggingRich:
         dashboard: Callable[[ProgressEvent], RenderableType] | None = None,
         jsonl: TextIO | None = None,
         interval: float = 1.0,
-    ) -> Iterator[Callable[[ProgressEvent], None]]:
+    ) -> Generator[Callable[[ProgressEvent], None], None, None]:
         """Publish progress events to the active route and optional JSON Lines."""
         display = (
             _progress.DashboardDisplay(self.console)
@@ -823,7 +823,7 @@ class LoggingRich:
     @contextlib.contextmanager
     def _bind_dashboard(
         self, display: _progress.DashboardDisplay
-    ) -> Iterator[None]:
+    ) -> Generator[None, None, None]:
         token = self._dashboard.set(display)
         try:
             yield
@@ -903,7 +903,7 @@ class LoggingRich:
             self.disable_dual_output()
 
     @contextlib.contextmanager
-    def timed(self, description: str) -> Iterator[None]:
+    def timed(self, description: str) -> Generator[None, None, None]:
         """Log how long a block of work takes.
 
         Logs ``▶ {description}`` on entry and
