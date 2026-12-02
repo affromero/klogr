@@ -76,8 +76,8 @@ from klogr import get_logger
 
 logger = get_logger()
 
-logger.info(f"loaded {1024} samples")           # adds the source location
-logger.success("training converged")            # green check
+logger.info(f"loaded {1024} samples")  # adds the source location
+logger.success("training converged")  # green check
 logger.warning("validation loss plateaued")
 logger.error("OOM on batch 42")
 
@@ -86,8 +86,11 @@ logger.print({"epoch": 12, "lr": 3e-4, "loss": 0.21})
 
 # Progress bar that works in parallel
 from concurrent.futures import ThreadPoolExecutor
+
 with ThreadPoolExecutor(max_workers=8) as pool:
-    for result in logger.track(pool.map(process, items), total=len(items), description="batch"):
+    for result in logger.track(
+        pool.map(process, items), total=len(items), description="batch"
+    ):
         ...
 ```
 
@@ -98,15 +101,15 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 ```python
 from klogr import get_logger, LoggingRich, DEFAULT_VERBOSITY
 
-logger = get_logger()                            # default verbosity
-quiet  = get_logger({"info": False, "debug": False})  # custom
+logger = get_logger()  # default verbosity
+quiet = get_logger({"info": False, "debug": False})  # custom
 
-logger.info(msg)            # cyan
-logger.success(msg)         # green check
-logger.warning(msg)         # yellow
-logger.error(msg)           # red
-logger.rule(title)          # horizontal divider
-logger.print(any_object)    # rich.print, soft-wrap aware
+logger.info(msg)  # cyan
+logger.success(msg)  # green check
+logger.warning(msg)  # yellow
+logger.error(msg)  # red
+logger.rule(title)  # horizontal divider
+logger.print(any_object)  # rich.print, soft-wrap aware
 logger.info_json(json_str)  # syntax-colored JSON
 logger.track(iter, total, description)  # progress bar
 ```
@@ -195,13 +198,22 @@ with (
     open("events.jsonl", "x", encoding="utf-8") as events,
     logger.progress_events(jsonl=events) as publish,
 ):
-    publish(ProgressEvent(
-        stage="generate", status=ProgressStatus.STARTED, elapsed_seconds=0,
-    ))
-    publish(ProgressEvent(
-        stage="frames", status=ProgressStatus.RUNNING, elapsed_seconds=1.5,
-        completed=10, total=60,
-    ))
+    publish(
+        ProgressEvent(
+            stage="generate",
+            status=ProgressStatus.STARTED,
+            elapsed_seconds=0,
+        )
+    )
+    publish(
+        ProgressEvent(
+            stage="frames",
+            status=ProgressStatus.RUNNING,
+            elapsed_seconds=1.5,
+            completed=10,
+            total=60,
+        )
+    )
 ```
 
 Each JSON Lines record has `stage`, `status`, `elapsed_seconds`, `completed`,
@@ -309,25 +321,32 @@ except Exception:
 ```python
 from klogr import lru_cache, DisableableLRUCache, get_cache_dir, sha256sum
 
+
 @lru_cache(maxsize=128)
-def expensive(key: str) -> bytes:
-    ...
+def expensive(key: str) -> bytes: ...
+
 
 # Stable on-disk paths
-cache_root = get_cache_dir()                          # XDG cache root
-digest     = sha256sum("/path/to/file.bin")           # hex string
+cache_root = get_cache_dir()  # XDG cache root
+digest = sha256sum("/path/to/file.bin")  # hex string
 ```
 
 ### Local files and URI strings
 
 ```python
 from klogr.path import (
-    path_join, path_exists, path_mkdir, path_dirname,
-    path_basename, path_glob, path_is_s3, path_open,
+    path_join,
+    path_exists,
+    path_mkdir,
+    path_dirname,
+    path_basename,
+    path_glob,
+    path_is_s3,
+    path_open,
 )
 
-path_exists("/tmp/local.bin")       # True/False
-path_dirname("s3://bucket/key.bin") # s3://bucket
+path_exists("/tmp/local.bin")  # True/False
+path_dirname("s3://bucket/key.bin")  # s3://bucket
 path_mkdir("/tmp/nested/dir", parents=True, exist_ok=True)
 for p in path_glob("/data/*.jpg"):
     with path_open(p, "rb") as f:
@@ -343,7 +362,7 @@ replaces the destination after the write and close succeed.
 ```python
 from klogr import get_elapsed_time
 
-print(get_elapsed_time(86400 + 3661))   # '01d : 01h : 01m : 01s'
+print(get_elapsed_time(86400 + 3661))  # '01d : 01h : 01m : 01s'
 ```
 
 ## Examples

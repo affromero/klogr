@@ -48,10 +48,12 @@ class LoggerRoutingTests(TestCase):
             [
                 sys.executable,
                 "-c",
-                "from klogr import get_logger\n"
-                "logger = get_logger({'info': False, 'log': False})\n"
-                "logger.info_once('forced info', force=True, indent=None)\n"
-                "logger.log('forced log', force=True, indent=None)\n",
+                (
+                    "from klogr import get_logger\n"
+                    "logger = get_logger({'info': False, 'log': False})\n"
+                    "logger.info_once('forced info', force=True, indent=None)\n"
+                    "logger.log('forced log', force=True, indent=None)\n"
+                ),
             ],
             env=os.environ | {"JSON_FORMATTER": "True"},
             capture_output=True,
