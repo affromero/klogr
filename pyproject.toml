@@ -3,7 +3,7 @@ build-backend = "hatchling.build"
 requires = ["hatchling"]
 
 [dependency-groups]
-dev = ["mypy==2.4.1", "pre-commit>=4.0.1", "ty==0.0.109"]
+dev = ["mypy==2.4.1", "pre-commit>=4.0.1", "ty==0.0.115"]
 
 [project]
 authors = [{ email = "me@afromero.co", name = "Andres Romero" }]
